@@ -4,6 +4,8 @@
 
 # Generated data
 data/*.parquet
+# ...except the built dataset, which the Vercel deployment needs (deployment-plan.md 2.1)
+!data/restaurants.parquet
 
 # Python
 __pycache__/

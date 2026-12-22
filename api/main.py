@@ -10,6 +10,7 @@ Edge-case IDs (E4-xx) refer to edge-case.md.
 from __future__ import annotations
 
 import logging
+import threading
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -70,19 +71,31 @@ def create_app(service: Optional[RecommendationService] = None,
     dataset is loaded once at startup (E4-07: startup fails clearly if it's missing)."""
     settings = settings or get_settings()
 
+    init_lock = threading.Lock()
+
+    def ensure_service(app: FastAPI) -> RecommendationService:
+        """Build the service once. Normally called by the lifespan startup; also called on the
+        first request, for serverless hosts (Vercel) that may not run ASGI lifespan events."""
+        if getattr(app.state, "service", None) is None:
+            with init_lock:  # requests run in a thread pool: build only once
+                if getattr(app.state, "service", None) is None:
+                    _configure_logging()
+                    repo = RestaurantRepository.from_settings()  # raises DatasetError -> startup fails
+                    # Optional: None (with a warning in the log) if the embeddings aren't built.
+                    semantic = load_semantic_search(settings, repo)
+                    svc = RecommendationService(repo, settings=settings, semantic=semantic)
+                    log.info("Loaded %d restaurants; LLM %s (%s); semantic search %s",
+                             svc.repo.get_metadata().restaurant_count,
+                             "configured" if getattr(svc.llm, "available", True)
+                             else "NOT configured: fallback only",
+                             settings.llm_model, "on" if svc.semantic is not None else "off")
+                    app.state.service = svc
+        return app.state.service
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         _configure_logging()
-        if getattr(app.state, "service", None) is None:
-            repo = RestaurantRepository.from_settings()  # raises DatasetError -> startup fails
-            # Optional: None (with a warning in the log) if the embeddings aren't built.
-            semantic = load_semantic_search(settings, repo)
-            app.state.service = RecommendationService(repo, settings=settings, semantic=semantic)
-        svc: RecommendationService = app.state.service
-        log.info("Loaded %d restaurants; LLM %s (%s); semantic search %s",
-                 svc.repo.get_metadata().restaurant_count,
-                 "configured" if getattr(svc.llm, "available", True) else "NOT configured: fallback only",
-                 settings.llm_model, "on" if svc.semantic is not None else "off")
+        ensure_service(app)
         yield
 
     app = FastAPI(
@@ -132,7 +145,7 @@ def create_app(service: Optional[RecommendationService] = None,
         return JSONResponse(status_code=500, content={"detail": "Internal server error"})
 
     def _service(request: Request) -> RecommendationService:
-        return request.app.state.service
+        return ensure_service(request.app)
 
     @app.get("/health", response_model=HealthResponse, tags=["system"])
     def health(request: Request) -> HealthResponse:

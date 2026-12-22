@@ -1,0 +1,20 @@
+# Everything for local development: runtime plus ingestion, semantic search, servers, UI and tests.
+-r requirements.txt
+
+# Dataset build (ingestion/build_dataset.py)
+datasets>=2.19
+
+# Semantic search (Phase 7): local embedding model on ONNX Runtime (CPU, no PyTorch).
+# Optional at runtime: without it, or without data/embeddings.npz, ranking uses rating and votes.
+# Not installed on Vercel (too large for a function); see deployment-plan.md 2.2.
+fastembed>=0.10
+
+# Local API server
+uvicorn>=0.30
+
+# Frontend (Streamlit) and its HTTP client; httpx is also needed by FastAPI's TestClient
+streamlit>=1.36
+httpx>=0.27
+
+# Testing
+pytest>=8.2

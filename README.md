@@ -31,7 +31,7 @@ Requires Python 3.11 or later.
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-dev.txt   # requirements.txt alone is the slim runtime set used by Vercel
 cp .env.example .env          # then set GROQ_API_KEY
 .venv/bin/python -m scripts.smoke_test        # checks the Groq key and model
 ```
@@ -44,7 +44,7 @@ cp .env.example .env          # then set GROQ_API_KEY
 .venv/bin/python -m ingestion.build_dataset
 ```
 
-Downloads the dataset from Hugging Face (about 10 seconds after the first download), and writes `data/restaurants.parquet`. The file is generated, so it is not committed. Running the build again gives an identical file.
+Downloads the dataset from Hugging Face (about 10 seconds after the first download), and writes `data/restaurants.parquet`. The file is committed, because the Vercel deployment needs it; rebuild and commit it again when the ingestion changes. Running the build again gives an identical file.
 
 Then build the embeddings for semantic search (optional, about 5 minutes):
 
@@ -152,6 +152,17 @@ Pick a location, budget, cuisines and minimum rating, add anything else in plain
 - If the API isn't running, the page says so and offers **Try again**.
 
 The UI reads `API_URL` (default `http://127.0.0.1:8000`) and `UI_TIMEOUT_S` (default 90) from `.env`.
+
+## Deploy (Vercel)
+
+The API and the ROVEAT web front end deploy to Vercel as one Python function; see [`deployment-plan.md`](deployment-plan.md) for the full plan and checks.
+
+- `vercel.json` sends every path to `api/main.py`, with a 60 s limit for the Groq call.
+- Vercel installs only `requirements.txt` (runtime packages). `.vercelignore` keeps docs, tests, designs and the embedding model out of the bundle.
+- Set `GROQ_API_KEY` and `SEMANTIC_SEARCH=false` in the Vercel project's environment variables. Semantic search is off on Vercel because the embedding model is too large for a function.
+- The Streamlit UI isn't deployed; Vercel can't host it.
+
+Production URL: _not deployed yet_
 
 ## Run the tests
 

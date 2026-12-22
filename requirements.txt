@@ -1,14 +1,13 @@
+# Runtime dependencies: what the deployed API (Vercel) installs.
+# For development, tests, ingestion and the Streamlit UI: pip install -r requirements-dev.txt
+
 # Data
-datasets>=2.19
 pandas>=2.2
 pyarrow>=15.0
+numpy
 
 # LLM
 groq>=0.30
-
-# Semantic search (Phase 7): local embedding model on ONNX Runtime (CPU, no PyTorch).
-# Optional at runtime: without it, or without data/embeddings.npz, ranking uses rating and votes.
-fastembed>=0.10
 
 # Validation and config
 pydantic>=2.7
@@ -17,11 +16,3 @@ python-dotenv>=1.0
 
 # Backend API
 fastapi>=0.111
-uvicorn>=0.30
-
-# Frontend
-streamlit>=1.36
-httpx>=0.27
-
-# Testing
-pytest>=8.2

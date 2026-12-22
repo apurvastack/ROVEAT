@@ -1,0 +1,17 @@
+# Keep the deployment small and stop docs, designs and tests being served as static files.
+.venv/
+.env
+.pytest_cache/
+__pycache__/
+tests/
+scripts/
+ingestion/
+ui/
+eval_results/
+docs/
+stitch_roveat_restaurant_discovery_app/
+data/models/
+data/embeddings.npz
+*.md
+*.txt
+!requirements.txt
