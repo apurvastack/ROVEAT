@@ -85,28 +85,34 @@ def _service(request: Request) -> RecommendationService:
 
 ## 3. Changes to make in the repo
 
-### 3.1 `vercel.json` (new, at the project root)
+### 3.1 `vercel.json` and `index.py` (new, at the project root)
 
+**Changed after the first deploy:** the first version rewrote every path (`/(.*)`) to `api/main.py`. The app built, but every URL returned FastAPI's `404 Not Found`, because the function received the rewrite destination as its path instead of the original URL. The fix is Vercel's FastAPI preset: a root entrypoint that exports `app`, which receives every request with its original path and needs no rewrites.
+
+`index.py`:
+```python
+from api.main import app  # noqa: F401
+```
+
+`vercel.json`:
 ```json
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
   "functions": {
-    "api/main.py": {
+    "index.py": {
       "maxDuration": 60,
       "memory": 1024,
       "includeFiles": "{data/restaurants.parquet,web/**}"
     }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api/main" }
-  ]
+  }
 }
 ```
 
-- **Why `api/main.py`:** Vercel turns Python files in `api/` into functions, and it picks up the module-level ASGI `app`. `api/__init__.py` is skipped because its name starts with `_`.
-- **The rewrite:** sends every path (`/`, `/metadata`, `/assets/...`) to FastAPI with the original path intact, so the existing routes and the 404/405 behaviour (E4-03, E4-04) work as they do locally.
-- **`maxDuration: 60`:** the Groq call has a 20 s timeout and up to two retries, so the worst case is about 60 s. The front end waits up to 90 s (`TIMEOUT_MS` in `web/app.js`), so the function times out before the browser does and the user sees an error instead of a hung page. On the Hobby plan, check that the plan allows 60 s.
+- **Entrypoint:** the FastAPI preset looks for `app` in `app.py`, `index.py`, `server.py`, `main.py`, `wsgi.py` or `asgi.py` at the root (or in `src/` or `app/`). With a preset, files in `api/` don't become separate functions. Locally, `uvicorn api.main:app` still works.
+- **`maxDuration: 60`:** the Groq call has a 20 s timeout and up to two retries, so the worst case is about 60 s. The front end waits up to 90 s (`TIMEOUT_MS` in `web/app.js`), so the function times out before the browser does and the user sees an error instead of a hung page.
 - **`memory: 1024`:** pandas plus the loaded dataset needs a few hundred MB. Lower it after checking real usage in the logs.
+- **Bundle limit:** Vercel's documented limit for Python functions is 500 MB uncompressed.
 
 ### 3.2 Split the requirements
 

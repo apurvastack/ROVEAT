@@ -1,13 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
   "functions": {
-    "api/main.py": {
+    "index.py": {
       "maxDuration": 60,
       "memory": 1024,
       "includeFiles": "{data/restaurants.parquet,web/**}"
     }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api/main" }
-  ]
+  }
 }
