@@ -1,0 +1,893 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROVEAT — Eat where Bangalore is going</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-espresso': '#1A1210',
+        'ember-terracotta': '#D9542B',
+        'ember-terracotta-deep': '#AC340B',
+        'ember-terracotta-soft': '#FFEDE8',
+        'royal-saffron': '#E8A33D',
+        'royal-saffron-soft': '#FFEEDD',
+        'deep-plum': '#3B1F2B',
+        'deep-plum-surface': '#2D131F',
+        'deep-plum-elevated': '#452834',
+        'jasmine-ivory': '#FBF6EE',
+        'champagne': '#F1E4CF',
+        'champagne-soft': '#FCEFDA',
+        'champagne-border': '#D1C5B1',
+        'curry-leaf': '#5E7A4E',
+        'curry-leaf-soft': '#DAFBC4',
+        'smoke': '#8A817C',
+        'smoke-dark': '#4C4541',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#AC340B',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5E7A4E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FBF6EE',
+        'light-surface-container': '#F1E4CF',
+        'light-surface-container-high': '#FFFFFF',
+        'light-on-surface': '#1A1210',
+        'light-on-surface-muted': '#4C4541',
+        'light-outline': '#D1C5B1',
+        'dark-primary': '#D9542B',
+        'dark-on-primary': '#1A1210',
+        'dark-surface': '#1A1210',
+        'dark-surface-container': '#3B1F2B',
+        'dark-surface-container-high': '#452834',
+        'dark-on-surface': '#FBF6EE',
+        'dark-on-surface-muted': '#D1C5B1',
+        'dark-outline': '#5E3D4A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'chip-fill': '200ms',
+        'card-lift': '300ms',
+        'heart-pop': '350ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'chip-fill': '0ms',
+        'card-lift': '0ms',
+        'heart-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'chip-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'heart-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-signature-gradient {
+      background: linear-gradient(135deg, #3B1F2B 0%, #1A1210 58%, #D9542B 100%);
+    }
+    .shadow-warm {
+      box-shadow: 0 12px 32px -8px rgba(26, 18, 16, 0.10), 0 4px 12px -4px rgba(26, 18, 16, 0.06);
+    }
+    .shadow-warm-hover:hover {
+      box-shadow: 0 22px 44px -10px rgba(26, 18, 16, 0.18), 0 8px 18px -6px rgba(217, 84, 43, 0.12);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--tilt, 0deg)); }
+      50% { transform: translateY(-8px) rotate(var(--tilt, 0deg)); }
+    }
+    .hero-float-1 { --tilt: -4deg; animation: floatSlow 6s ease-in-out infinite; }
+    .hero-float-2 { --tilt: 3deg; animation: floatSlow 7s ease-in-out 0.8s infinite; }
+    .hero-float-3 { --tilt: -2deg; animation: floatSlow 6.5s ease-in-out 1.4s infinite; }
+    @keyframes wordFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .word-reveal {
+      display: inline-block;
+      opacity: 0;
+      animation: wordFadeUp 0.5s cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @keyframes sparklePulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .sparkle-pulse { animation: sparklePulse 2.4s ease-in-out infinite; }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.32); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop { animation: heartPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes pinDrop {
+      0% { opacity: 0; transform: translateY(-18px) scale(0.8); }
+      70% { opacity: 1; transform: translateY(3px) scale(1.06); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pin-drop { animation: pinDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @keyframes shimmerMove {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, rgba(241, 228, 207, 0.12) 25%, rgba(232, 163, 61, 0.22) 50%, rgba(241, 228, 207, 0.12) 75%);
+      background-size: 800px 100%;
+      animation: shimmerMove 1.4s infinite linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-float-1, .hero-float-2, .hero-float-3, .sparkle-pulse, .pin-drop, .word-reveal { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Sticky Glass Navbar -->
+  <header class="sticky top-0 z-50 w-full bg-light-surface/85 backdrop-blur-md border-b border-royal-saffron/30">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-lg">
+        <svg width="34" height="40" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+          <path d="M17 0C7.611 0 0 7.611 0 17C0 28.5 17 40 17 40C17 40 34 28.5 34 17C34 7.611 26.389 0 17 0Z" fill="#D9542B"></path>
+          <circle cx="17" cy="16.5" r="9.5" fill="#FBF6EE"></circle>
+          <circle cx="17" cy="16.5" r="6.5" stroke="#E8A33D" stroke-width="1.2"></circle>
+          <path d="M17 10.5L19.2 16.5L17 22.5L14.8 16.5L17 10.5Z" fill="#E8A33D"></path>
+          <circle cx="17" cy="16.5" r="1.4" fill="#1A1210"></circle>
+        </svg>
+        <span class="font-display text-headline-md tracking-widest uppercase">
+          <span class="text-midnight-espresso">ROV</span><span class="text-light-primary">EAT</span>
+        </span>
+      </a>
+
+      <!-- Nav Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#explore" data-design-text-token="label-lg" class="font-label text-label-lg text-midnight-espresso hover:text-light-primary transition-colors duration-chip-fill">Explore</a>
+        <a href="#neighbourhoods" data-design-text-token="label-lg" class="font-label text-label-lg text-midnight-espresso hover:text-light-primary transition-colors duration-chip-fill">Neighbourhoods</a>
+        <a href="#smart-picks" data-design-text-token="label-lg" class="font-label text-label-lg text-midnight-espresso hover:text-light-primary transition-colors duration-chip-fill">Smart Picks</a>
+        <a href="#saved" data-design-text-token="label-lg" class="font-label text-label-lg text-midnight-espresso hover:text-light-primary transition-colors duration-chip-fill">Saved</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="tertiary" type="button" class="hidden sm:inline-flex items-center justify-center rounded-full px-5 py-2.5 text-midnight-espresso hover:bg-champagne transition-colors duration-chip-fill">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+        </button>
+        <a href="#get-app" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 shadow-sm hover:opacity-90 active:scale-95 transition-transform duration-chip-fill ease-chip-fill">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get the app</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- 2. Hero on Dark Signature Gradient -->
+    <section class="bg-signature-gradient text-jasmine-ivory relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-section-sm md:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Left Column: Copy, Search, Mood Chips -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg z-10">
+          <div class="flex flex-col gap-gutter-md">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-jasmine-ivory text-balance">
+              <span class="word-reveal" style="animation-delay:0ms">Eat</span>
+              <span class="word-reveal" style="animation-delay:80ms">where</span>
+              <span class="word-reveal" style="animation-delay:160ms">Bangalore</span>
+              <span class="word-reveal" style="animation-delay:240ms">is</span>
+              <span class="word-reveal text-royal-saffron" style="animation-delay:320ms">going.</span>
+            </h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-champagne max-w-prose text-pretty">
+              Smarter ways to find great food.
+            </p>
+          </div>
+
+          <!-- Intelligent Search Bar -->
+          <form id="hero-search-form" data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm w-full rounded-xl sm:rounded-full bg-pure-white/95 backdrop-blur-md p-2 sm:pl-5 border border-royal-saffron/40 shadow-warm">
+            <div class="flex items-center gap-gutter-sm flex-1 min-w-0 px-2 sm:px-0">
+              <span class="material-symbols-outlined text-royal-saffron sparkle-pulse shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+              <input id="hero-search-input" type="search" aria-label="Intelligent restaurant search" placeholder="Try &#39;rooftop dinner in Indiranagar under ₹2000&#39;" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="hero-suggestions" class="w-full bg-transparent border-0 text-body-md text-midnight-espresso placeholder:text-light-on-surface-muted focus:ring-0 p-1">
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+              <button type="button" id="location-pill" class="inline-flex items-center gap-1.5 rounded-full bg-champagne px-3.5 py-2 text-midnight-espresso border border-champagne-border hover:bg-champagne-soft transition-colors duration-chip-fill">
+                <span class="material-symbols-outlined text-light-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Koramangala</span>
+              </button>
+
+              <button type="submit" aria-label="Search Bangalore restaurants" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 shadow-sm hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Search</span>
+              </button>
+            </div>
+            <ul id="hero-suggestions" role="listbox" class="hidden" aria-label="Search suggestions">
+              <li role="option">Rooftop dinner in Indiranagar under ₹2000</li>
+            </ul>
+          </form>
+
+          <!-- Quick Mood Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Quick dining moods">
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="mood-chip inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-2 border border-royal-saffron/40 transition-colors duration-chip-fill ease-chip-fill">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Date Night</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="mood-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Breakfast Darshini</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="mood-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Craft Brewery</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="mood-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Biryani Run</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="mood-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Filter Coffee</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="mood-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pure Veg</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="mood-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Late Night</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Floating Collage of 3 Tilted Rounded Food Photos -->
+        <div class="lg:col-span-5 relative h-80 sm:h-96 flex items-center justify-center">
+          <div class="relative w-full max-w-md h-full flex items-center justify-center">
+            <figure class="hero-float-1 absolute left-2 top-6 w-44 sm:w-48 h-60 rounded-xl overflow-hidden shadow-2xl border border-royal-saffron/40">
+              <img src="images/image_1.png" alt="Crispy masala dosa on a banana leaf" class="w-full h-full object-cover">
+            </figure>
+            <figure class="hero-float-2 absolute right-2 top-2 w-44 sm:w-48 h-60 rounded-xl overflow-hidden shadow-2xl border border-royal-saffron/40">
+              <img src="images/image_2.png" alt="Steaming filter coffee in a brass davara-tumbler" class="w-full h-full object-cover">
+            </figure>
+            <figure class="hero-float-3 relative z-10 mt-20 w-48 sm:w-52 h-64 rounded-xl overflow-hidden shadow-2xl border-2 border-royal-saffron/60">
+              <img src="images/image_3.png" alt="Aromatic Hyderabadi-style saffron biryani" class="w-full h-full object-cover">
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Smart Picks for You (Deep Plum Band) -->
+    <section id="smart-picks" class="bg-deep-plum text-jasmine-ivory py-section-sm md:py-section-lg border-t border-b border-royal-saffron/25">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="inline-flex items-center gap-2 text-royal-saffron">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">AI Curated</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-jasmine-ivory text-balance">Smart Picks for you</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-champagne">Matched to your taste, live wait times, and Bangalore weather.</p>
+        </div>
+
+        <!-- Shimmer Skeleton Loader (hidden by default, shown briefly on mood filter change) -->
+        <div id="smart-picks-skeleton" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg" hidden>
+          <div class="rounded-xl bg-deep-plum-elevated h-96 skeleton-shimmer border border-royal-saffron/20"></div>
+          <div class="rounded-xl bg-deep-plum-elevated h-96 skeleton-shimmer border border-royal-saffron/20 hidden md:block"></div>
+          <div class="rounded-xl bg-deep-plum-elevated h-96 skeleton-shimmer border border-royal-saffron/20 hidden lg:block"></div>
+        </div>
+
+        <!-- Smart Picks Cards Grid / Carousel -->
+        <div id="smart-picks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl bg-pure-white text-midnight-espresso shadow-warm shadow-warm-hover border border-royal-saffron/30 overflow-hidden flex flex-col h-full transition-transform duration-card-lift ease-card-lift hover:-translate-y-1.5">
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/image_4.png" alt="Brik Oven Rooftop in Indiranagar" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+              <span class="absolute top-4 left-4 inline-flex items-center gap-1 rounded-full bg-deep-plum/90 backdrop-blur-md text-royal-saffron px-3 py-1 border border-royal-saffron/40">
+                <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">94% match</span>
+              </span>
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save Olive Beach Indiranagar" class="heart-btn absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white/90 backdrop-blur-md text-midnight-espresso shadow-md hover:scale-110 transition-transform duration-heart-pop ease-heart-pop border border-royal-saffron/30">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Olive Terrace</h3>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-royal-saffron-soft px-2.5 py-0.5 text-midnight-espresso shrink-0">
+                    <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.8</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Mediterranean · Wood-fired · ₹₹₹</p>
+                <div class="flex items-center gap-gutter-sm pt-1">
+                  <span class="inline-flex items-center gap-1 text-curry-leaf">
+                    <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Open now</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">· Indiranagar · 1.8 km</span>
+                </div>
+              </div>
+              <footer>
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-3 px-5 hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Get Directions</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl bg-pure-white text-midnight-espresso shadow-warm shadow-warm-hover border border-royal-saffron/30 overflow-hidden flex flex-col h-full transition-transform duration-card-lift ease-card-lift hover:-translate-y-1.5">
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/image_5.png" alt="Mangalorean Ghee Roast at Shetty Lunch Home" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+              <span class="absolute top-4 left-4 inline-flex items-center gap-1 rounded-full bg-deep-plum/90 backdrop-blur-md text-royal-saffron px-3 py-1 border border-royal-saffron/40">
+                <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">92% match</span>
+              </span>
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save Kudla Coastal Kitchen" class="heart-btn absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white/90 backdrop-blur-md text-midnight-espresso shadow-md hover:scale-110 transition-transform duration-heart-pop ease-heart-pop border border-royal-saffron/30">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Kudla Coastal</h3>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-royal-saffron-soft px-2.5 py-0.5 text-midnight-espresso shrink-0">
+                    <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.9</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Mangalorean · Ghee Roast · ₹₹</p>
+                <div class="flex items-center gap-gutter-sm pt-1">
+                  <span class="inline-flex items-center gap-1 text-curry-leaf">
+                    <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Open now</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">· Koramangala · 0.9 km</span>
+                </div>
+              </div>
+              <footer>
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-3 px-5 hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Get Directions</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl bg-pure-white text-midnight-espresso shadow-warm shadow-warm-hover border border-royal-saffron/30 overflow-hidden flex flex-col h-full transition-transform duration-card-lift ease-card-lift hover:-translate-y-1.5">
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/image_6.png" alt="Craft beer tasting flight at Arbor Brewing" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+              <span class="absolute top-4 left-4 inline-flex items-center gap-1 rounded-full bg-deep-plum/90 backdrop-blur-md text-royal-saffron px-3 py-1 border border-royal-saffron/40">
+                <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">91% match</span>
+              </span>
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save Toit Brewpub" class="heart-btn absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white/90 backdrop-blur-md text-midnight-espresso shadow-md hover:scale-110 transition-transform duration-heart-pop ease-heart-pop border border-royal-saffron/30">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Toit Brewpub</h3>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-royal-saffron-soft px-2.5 py-0.5 text-midnight-espresso shrink-0">
+                    <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.7</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Craft Brewery · Taproom · ₹₹₹</p>
+                <div class="flex items-center gap-gutter-sm pt-1">
+                  <span class="inline-flex items-center gap-1 text-curry-leaf">
+                    <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Open now</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">· 100 Feet Rd · 2.3 km</span>
+                </div>
+              </div>
+              <footer>
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-3 px-5 hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Get Directions</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Explore by Neighbourhood -->
+    <section id="neighbourhoods" class="py-section-sm md:py-section-lg max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight-espresso text-balance">Explore by neighbourhood</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">From heritage darshini lanes to late-night microbrewery avenues.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <!-- Indiranagar (Featured wide tile) -->
+        <a href="#explore" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group sm:col-span-2 relative h-60 rounded-xl overflow-hidden shadow-warm border border-royal-saffron/30">
+          <img src="images/image_7.png" alt="Indiranagar dining street" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight-espresso via-midnight-espresso/40 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-jasmine-ivory">Indiranagar</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-champagne tabular-nums">142 restaurants</p>
+            </div>
+            <span class="material-symbols-outlined text-royal-saffron" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Koramangala -->
+        <a href="#explore" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative h-60 rounded-xl overflow-hidden shadow-warm border border-royal-saffron/30">
+          <img src="images/image_8.png" alt="Koramangala bistro interior" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight-espresso via-midnight-espresso/40 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-jasmine-ivory">Koramangala</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-champagne tabular-nums">128 restaurants</p>
+            </div>
+            <span class="material-symbols-outlined text-royal-saffron" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Jayanagar -->
+        <a href="#explore" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative h-60 rounded-xl overflow-hidden shadow-warm border border-royal-saffron/30">
+          <img src="images/image_9.png" alt="Jayanagar classic darshini" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight-espresso via-midnight-espresso/40 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-jasmine-ivory">Jayanagar</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-champagne tabular-nums">84 restaurants</p>
+            </div>
+            <span class="material-symbols-outlined text-royal-saffron" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Malleshwaram -->
+        <a href="#explore" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative h-52 rounded-xl overflow-hidden shadow-warm border border-royal-saffron/30">
+          <img src="images/image_10.png" alt="Malleshwaram heritage cafe" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight-espresso via-midnight-espresso/40 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-jasmine-ivory">Malleshwaram</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-champagne tabular-nums">67 restaurants</p>
+            </div>
+            <span class="material-symbols-outlined text-royal-saffron" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- HSR Layout -->
+        <a href="#explore" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative h-52 rounded-xl overflow-hidden shadow-warm border border-royal-saffron/30">
+          <img src="images/image_11.png" alt="HSR Layout specialty coffee roastery" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight-espresso via-midnight-espresso/40 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-jasmine-ivory">HSR Layout</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-champagne tabular-nums">95 restaurants</p>
+            </div>
+            <span class="material-symbols-outlined text-royal-saffron" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Whitefield -->
+        <a href="#explore" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative h-52 rounded-xl overflow-hidden shadow-warm border border-royal-saffron/30">
+          <img src="images/image_12.png" alt="Whitefield courtyard dining" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight-espresso via-midnight-espresso/40 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-jasmine-ivory">Whitefield</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-champagne tabular-nums">112 restaurants</p>
+            </div>
+            <span class="material-symbols-outlined text-royal-saffron" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Church Street -->
+        <a href="#explore" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative h-52 rounded-xl overflow-hidden shadow-warm border border-royal-saffron/30">
+          <img src="images/image_13.png" alt="Church Street evening dining" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight-espresso via-midnight-espresso/40 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-jasmine-ivory">Church Street</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-champagne tabular-nums">59 restaurants</p>
+            </div>
+            <span class="material-symbols-outlined text-royal-saffron" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. Trending in Bangalore this week + Sticky Map Preview -->
+    <section id="explore" class="py-section-sm md:py-section-lg bg-champagne/40 border-t border-b border-royal-saffron/25">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight-espresso text-balance">Trending in Bangalore this week</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Tables locals are booking right now — with live distance and directions.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- List Rows (Left 7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <!-- Row 1 -->
+            <div class="group rounded-xl bg-pure-white p-4 shadow-warm shadow-warm-hover border border-royal-saffron/25 flex items-center gap-gutter-md transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+              <img src="images/image_14.png" alt="Rameshwaram Cafe Idli Vada" class="w-20 h-20 rounded-md object-cover shrink-0">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-midnight-espresso">MTR 1924 · Lalbagh</h3>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-curry-leaf-soft text-midnight-espresso px-2 py-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Pure Veg</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Heritage South Indian · Filter Coffee</p>
+                <div class="flex items-center gap-gutter-md pt-0.5">
+                  <span class="inline-flex items-center gap-1 text-midnight-espresso">
+                    <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.9</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">1.4 km away</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Directions to MTR 1924" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-champagne text-midnight-espresso hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+              </button>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="group rounded-xl bg-pure-white p-4 shadow-warm shadow-warm-hover border border-royal-saffron/25 flex items-center gap-gutter-md transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+              <img src="images/image_15.png" alt="Wood-fired Neapolitan pizza at Brik Oven" class="w-20 h-20 rounded-md object-cover shrink-0">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-midnight-espresso">Brik Oven · Church Street</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Neapolitan Pizza · Artisanal Gelato</p>
+                <div class="flex items-center gap-gutter-md pt-0.5">
+                  <span class="inline-flex items-center gap-1 text-midnight-espresso">
+                    <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.8</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">2.1 km away</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Directions to Brik Oven" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-champagne text-midnight-espresso hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+              </button>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="group rounded-xl bg-pure-white p-4 shadow-warm shadow-warm-hover border border-royal-saffron/25 flex items-center gap-gutter-md transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+              <img src="images/image_16.png" alt="Andhra Thali at Nagarjuna" class="w-20 h-20 rounded-md object-cover shrink-0">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-midnight-espresso">Nagarjuna · Residency Rd</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Andhra Meals · Banana Leaf Thali</p>
+                <div class="flex items-center gap-gutter-md pt-0.5">
+                  <span class="inline-flex items-center gap-1 text-midnight-espresso">
+                    <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.7</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">2.6 km away</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Directions to Nagarjuna" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-champagne text-midnight-espresso hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+              </button>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="group rounded-xl bg-pure-white p-4 shadow-warm shadow-warm-hover border border-royal-saffron/25 flex items-center gap-gutter-md transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+              <img src="images/image_17.png" alt="Artisanal desserts at Magnolia" class="w-20 h-20 rounded-md object-cover shrink-0">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-midnight-espresso">Araku Coffee · 12th Main</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Specialty Café · Artisanal Desserts</p>
+                <div class="flex items-center gap-gutter-md pt-0.5">
+                  <span class="inline-flex items-center gap-1 text-midnight-espresso">
+                    <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.8</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">1.9 km away</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Directions to Araku Coffee" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-champagne text-midnight-espresso hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sticky Map Preview (Right 5 cols) -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="relative rounded-xl bg-champagne border border-royal-saffron/40 shadow-warm overflow-hidden h-96 flex flex-col justify-between p-5">
+              <!-- Stylized Bangalore Street Grid SVG -->
+              <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                <path d="M0 80 H400 M0 170 H400 M0 270 H400 M0 340 H400" stroke="#8A817C" stroke-width="1.2"></path>
+                <path d="M70 0 V400 M180 0 V400 M290 0 V400" stroke="#8A817C" stroke-width="1.2"></path>
+                <path d="M40 360 Q 190 210 360 60" stroke="#D9542B" stroke-width="2" stroke-dasharray="5 5"></path>
+                <circle cx="200" cy="200" r="95" stroke="#5E7A4E" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+              </svg>
+
+              <!-- Map Header Chip -->
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-pure-white/90 backdrop-blur-md px-3.5 py-1.5 shadow-sm border border-royal-saffron/30">
+                  <span class="material-symbols-outlined text-curry-leaf text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radar</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-espresso">Live Bengaluru Map</span>
+                </span>
+              </div>
+
+              <!-- Animated Terracotta Map Pins -->
+              <button type="button" style="animation-delay:100ms" class="pin-drop absolute top-24 left-16 z-10 inline-flex items-center gap-1 rounded-full bg-ember-terracotta text-midnight-espresso px-3 py-1 shadow-lg border border-pure-white">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4.9 ★</span>
+              </button>
+
+              <button type="button" style="animation-delay:240ms" class="pin-drop absolute top-36 right-14 z-10 inline-flex items-center gap-1 rounded-full bg-midnight-espresso text-jasmine-ivory px-3 py-1 shadow-lg border border-royal-saffron/60">
+                <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4.8 ★</span>
+              </button>
+
+              <button type="button" style="animation-delay:380ms" class="pin-drop absolute bottom-28 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1 rounded-full bg-ember-terracotta text-midnight-espresso px-3 py-1 shadow-lg border border-pure-white">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4.7 ★</span>
+              </button>
+
+              <!-- Floating Glass Map Card -->
+              <div class="relative z-10 rounded-lg bg-pure-white/90 backdrop-blur-md p-3.5 border border-royal-saffron/30 shadow-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-midnight-espresso">MTR 1924 · Lalbagh</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">Open now · 12 min walk</p>
+                </div>
+                <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">Get Directions</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Craving Categories -->
+    <section class="py-section-sm md:py-section-lg max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-lg">
+      <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight-espresso text-balance">Craving categories</h2>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-champagne text-midnight-espresso px-5 py-3 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">breakfast_dining</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">South Indian</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-champagne text-midnight-espresso px-5 py-3 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">japanese_curry</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">North Indian</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-champagne text-midnight-espresso px-5 py-3 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">ramen_dining</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Chinese</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-champagne text-midnight-espresso px-5 py-3 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_pizza</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Continental</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-champagne text-midnight-espresso px-5 py-3 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cafés</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-champagne text-midnight-espresso px-5 py-3 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">icecream</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Desserts</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-champagne text-midnight-espresso px-5 py-3 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Street Food</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-champagne text-midnight-espresso px-5 py-3 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">rice_bowl</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Biryani</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. Editorial Band: Curated by locals, powered by intelligence -->
+    <section class="py-section-sm md:py-section-lg max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl border-t border-royal-saffron/30">
+      <div class="max-w-2xl flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight-espresso text-balance">Curated by locals, powered by intelligence</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted text-pretty">No paid placements, no noisy star inflation—just sharp neighbourhood context.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="rounded-xl bg-champagne/60 p-6 border border-royal-saffron/30 flex flex-col gap-gutter-md h-full">
+          <span class="material-symbols-outlined text-light-primary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Smart Search</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">Ask naturally for vibe, budget, parking, or weather—ROVEAT understands Bangalore context.</p>
+        </article>
+
+        <article class="rounded-xl bg-champagne/60 p-6 border border-royal-saffron/30 flex flex-col gap-gutter-md h-full">
+          <span class="material-symbols-outlined text-royal-saffron text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Honest Ratings</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">Weighted by repeat local diners and verified kitchen consistency, never promo blasts.</p>
+        </article>
+
+        <article class="rounded-xl bg-champagne/60 p-6 border border-royal-saffron/30 flex flex-col gap-gutter-md h-full">
+          <span class="material-symbols-outlined text-curry-leaf text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Live Wait Times</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">Know if Vidyarthi Bhavan or Toit has a 20-minute queue before you step out.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. App Download Banner -->
+    <section id="get-app" class="py-section-sm md:py-section-lg max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin">
+      <div class="rounded-xl bg-signature-gradient text-jasmine-ivory p-8 md:p-12 border border-royal-saffron/40 shadow-warm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center overflow-hidden">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-jasmine-ivory text-balance">Take Bangalore’s sharpest food guide in your pocket.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-champagne max-w-prose">Instant neighbourhood alerts, saved tasting lists, and one-tap directions on iOS and Android.</p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+            <button type="button" class="inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 shadow-md hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Download for iOS</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-2 rounded-full bg-pure-white/15 backdrop-blur-md text-jasmine-ivory px-6 py-3 border border-royal-saffron/40 hover:bg-pure-white/25 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">android</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Get on Android</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Phone Mockup -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-64 rounded-xl bg-midnight-espresso p-3 border-2 border-royal-saffron/50 shadow-2xl">
+            <div class="rounded-lg bg-jasmine-ivory text-midnight-espresso overflow-hidden flex flex-col">
+              <div class="p-3 bg-deep-plum text-jasmine-ivory flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Koramangala</span>
+                <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+              </div>
+              <img src="images/image_5.png" alt="ROVEAT mobile preview" class="w-full h-32 object-cover">
+              <div class="p-3.5 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-midnight-espresso">Kudla Coastal</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-midnight-espresso tabular-nums">4.9 ★</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">92% match · 0.9 km</p>
+                <span class="mt-1 inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary py-1.5 font-label text-label-sm">Get Directions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8b. Dark Espresso Footer -->
+  <footer id="saved" class="bg-midnight-espresso text-jasmine-ivory border-t border-royal-saffron/30">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-section-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-2.5">
+          <svg width="26" height="30" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+            <path d="M17 0C7.611 0 0 7.611 0 17C0 28.5 17 40 17 40C17 40 34 28.5 34 17C34 7.611 26.389 0 17 0Z" fill="#D9542B"></path>
+            <circle cx="17" cy="16.5" r="9.5" fill="#FBF6EE"></circle>
+            <path d="M17 10.5L19.2 16.5L17 22.5L14.8 16.5L17 10.5Z" fill="#E8A33D"></path>
+          </svg>
+          <span class="font-display text-title-lg tracking-widest uppercase">
+            <span class="text-jasmine-ivory">ROV</span><span class="text-ember-terracotta">EAT</span>
+          </span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-champagne">Intelligent restaurant discovery for Bangalore.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#explore" data-design-text-token="label-md" class="font-label text-label-md text-champagne hover:text-royal-saffron">Explore</a>
+        <a href="#neighbourhoods" data-design-text-token="label-md" class="font-label text-label-md text-champagne hover:text-royal-saffron">Neighbourhoods</a>
+        <a href="#smart-picks" data-design-text-token="label-md" class="font-label text-label-md text-champagne hover:text-royal-saffron">Smart Picks</a>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-royal-saffron">Made in Bangalore, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Micro-interactions Script -->
+  <script>
+    (function () {
+      var queries = [
+        "Try 'rooftop dinner in Indiranagar under ₹2000'",
+        "Try 'crispy masala dosa in Jayanagar open now'",
+        "Try 'craft brewery with outdoor seating'",
+        "Try 'authentic Andhra thali near Koramangala'"
+      ];
+      var input = document.getElementById('hero-search-input');
+      var idx = 0;
+      if (input) {
+        setInterval(function () {
+          idx = (idx + 1) % queries.length;
+          input.setAttribute('placeholder', queries[idx]);
+        }, 3600);
+      }
+
+      document.querySelectorAll('.heart-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var active = btn.getAttribute('data-liked') === 'true';
+          btn.setAttribute('data-liked', active ? 'false' : 'true');
+          btn.classList.remove('heart-pop');
+          void btn.offsetWidth;
+          btn.classList.add('heart-pop');
+          if (icon) {
+            icon.style.fontVariationSettings = active ? "'FILL' 0" : "'FILL' 1";
+            icon.classList.toggle('text-ember-terracotta', !active);
+          }
+        });
+      });
+
+      var skeleton = document.getElementById('smart-picks-skeleton');
+      var grid = document.getElementById('smart-picks-grid');
+      document.querySelectorAll('.mood-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.mood-chip').forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-deep-plum-elevated/90', 'text-jasmine-ivory');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-deep-plum-elevated/90', 'text-jasmine-ivory');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          if (skeleton && grid) {
+            grid.hidden = true;
+            skeleton.hidden = false;
+            setTimeout(function () {
+              skeleton.hidden = true;
+              grid.hidden = false;
+            }, 350);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

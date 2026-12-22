@@ -1,0 +1,674 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROVEAT — AI Smart Match Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-espresso': '#1A1210',
+        'ember-terracotta': '#D9542B',
+        'ember-terracotta-deep': '#AC340B',
+        'ember-terracotta-soft': '#FFEDE8',
+        'royal-saffron': '#E8A33D',
+        'royal-saffron-soft': '#FFEEDD',
+        'deep-plum': '#3B1F2B',
+        'deep-plum-surface': '#2D131F',
+        'deep-plum-elevated': '#452834',
+        'jasmine-ivory': '#FBF6EE',
+        'champagne': '#F1E4CF',
+        'champagne-soft': '#FCEFDA',
+        'champagne-border': '#D1C5B1',
+        'curry-leaf': '#5E7A4E',
+        'curry-leaf-soft': '#DAFBC4',
+        'smoke': '#8A817C',
+        'smoke-dark': '#4C4541',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#AC340B',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5E7A4E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FBF6EE',
+        'light-surface-container': '#F1E4CF',
+        'light-surface-container-high': '#FFFFFF',
+        'light-on-surface': '#1A1210',
+        'light-on-surface-muted': '#4C4541',
+        'light-outline': '#D1C5B1',
+        'dark-primary': '#D9542B',
+        'dark-on-primary': '#1A1210',
+        'dark-surface': '#1A1210',
+        'dark-surface-container': '#3B1F2B',
+        'dark-surface-container-high': '#452834',
+        'dark-on-surface': '#FBF6EE',
+        'dark-on-surface-muted': '#D1C5B1',
+        'dark-outline': '#5E3D4A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'chip-fill': '200ms',
+        'card-lift': '300ms',
+        'heart-pop': '350ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'chip-fill': '0ms',
+        'card-lift': '0ms',
+        'heart-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'chip-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'heart-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-signature-gradient {
+      background: linear-gradient(135deg, #3B1F2B 0%, #1A1210 58%, #D9542B 100%);
+    }
+    .shadow-warm {
+      box-shadow: 0 12px 32px -8px rgba(26, 18, 16, 0.10), 0 4px 12px -4px rgba(26, 18, 16, 0.06);
+    }
+    .shadow-warm-hover:hover {
+      box-shadow: 0 22px 44px -10px rgba(26, 18, 16, 0.18), 0 8px 18px -6px rgba(217, 84, 43, 0.12);
+    }
+    @keyframes sparklePulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .sparkle-pulse { animation: sparklePulse 2.4s ease-in-out infinite; }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.32); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop { animation: heartPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes pinDrop {
+      0% { opacity: 0; transform: translateY(-18px) scale(0.8); }
+      70% { opacity: 1; transform: translateY(3px) scale(1.06); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pin-drop { animation: pinDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @keyframes shimmerMove {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, rgba(241, 228, 207, 0.45) 25%, rgba(232, 163, 61, 0.25) 50%, rgba(241, 228, 207, 0.45) 75%);
+      background-size: 800px 100%;
+      animation: shimmerMove 1.4s infinite linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sparkle-pulse, .pin-drop { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Sticky Glass Navbar (Exact Shell Parity) -->
+  <header class="sticky top-0 z-50 w-full bg-light-surface/85 backdrop-blur-md border-b border-royal-saffron/30">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-lg">
+        <svg width="34" height="40" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+          <path d="M17 0C7.611 0 0 7.611 0 17C0 28.5 17 40 17 40C17 40 34 28.5 34 17C34 7.611 26.389 0 17 0Z" fill="#D9542B"></path>
+          <circle cx="17" cy="16.5" r="9.5" fill="#FBF6EE"></circle>
+          <circle cx="17" cy="16.5" r="6.5" stroke="#E8A33D" stroke-width="1.2"></circle>
+          <path d="M17 10.5L19.2 16.5L17 22.5L14.8 16.5L17 10.5Z" fill="#E8A33D"></path>
+          <circle cx="17" cy="16.5" r="1.4" fill="#1A1210"></circle>
+        </svg>
+        <span class="font-display text-headline-md tracking-widest uppercase">
+          <span class="text-midnight-espresso">ROV</span><span class="text-light-primary">EAT</span>
+        </span>
+      </a>
+
+      <!-- Nav Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#explore" data-design-text-token="label-lg" class="font-label text-label-lg text-midnight-espresso hover:text-light-primary transition-colors duration-chip-fill">Explore</a>
+        <a href="#neighbourhoods" data-design-text-token="label-lg" class="font-label text-label-lg text-midnight-espresso hover:text-light-primary transition-colors duration-chip-fill">Neighbourhoods</a>
+        <a href="#smart-picks" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary transition-colors duration-chip-fill">Smart Picks</a>
+        <a href="#saved" data-design-text-token="label-lg" class="font-label text-label-lg text-midnight-espresso hover:text-light-primary transition-colors duration-chip-fill">Saved</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="tertiary" type="button" class="hidden sm:inline-flex items-center justify-center rounded-full px-5 py-2.5 text-midnight-espresso hover:bg-champagne transition-colors duration-chip-fill">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+        </button>
+        <a href="#get-app" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 shadow-sm hover:opacity-90 active:scale-95 transition-transform duration-chip-fill ease-chip-fill">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get the app</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- 2. Intelligent Search & Filter Bar Header -->
+    <section class="bg-signature-gradient text-jasmine-ivory border-b border-royal-saffron/30">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <div class="inline-flex items-center gap-2 text-royal-saffron">
+              <span class="material-symbols-outlined text-title-md sparkle-pulse" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">AI Smart Match</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-jasmine-ivory text-balance">
+              12 spots in Indiranagar under ₹2,000
+            </h1>
+          </div>
+
+          <span class="inline-flex items-center gap-2 rounded-full bg-deep-plum-elevated/90 backdrop-blur-md px-4 py-2 border border-royal-saffron/30 self-start md:self-auto">
+            <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-champagne">Live wait times synced 1m ago</span>
+          </span>
+        </div>
+
+        <!-- Intelligent Search Bar -->
+        <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm w-full rounded-xl sm:rounded-full bg-pure-white/95 backdrop-blur-md p-2 sm:pl-5 border border-royal-saffron/40 shadow-warm">
+          <div class="flex items-center gap-gutter-sm flex-1 min-w-0 px-2 sm:px-0">
+            <span class="material-symbols-outlined text-royal-saffron sparkle-pulse shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+            <input id="results-search-input" type="search" aria-label="Refine intelligent restaurant search" value="rooftop dinner in Indiranagar under ₹2000" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="results-suggestions" class="w-full bg-transparent border-0 text-body-md text-midnight-espresso placeholder:text-light-on-surface-muted focus:ring-0 p-1">
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-champagne px-3.5 py-2 text-midnight-espresso border border-champagne-border hover:bg-champagne-soft transition-colors duration-chip-fill">
+              <span class="material-symbols-outlined text-light-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Indiranagar</span>
+            </button>
+
+            <button type="submit" aria-label="Update AI search" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 shadow-sm hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Update</span>
+            </button>
+          </div>
+          <ul id="results-suggestions" role="listbox" class="hidden" aria-label="Search suggestions">
+            <li role="option">Rooftop dinner in Indiranagar under ₹2000</li>
+          </ul>
+        </form>
+
+        <!-- Active Refinement Chips -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Active search filters">
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-2 border border-royal-saffron/40 transition-colors duration-chip-fill ease-chip-fill">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">deck</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Rooftop seating</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-2 border border-royal-saffron/40 transition-colors duration-chip-fill ease-chip-fill">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Under ₹2,000</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Open now</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">hourglass_bottom</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Wait &lt; 15 min</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 rounded-full bg-deep-plum-elevated/90 text-jasmine-ivory px-4 py-2 border border-royal-saffron/30 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-chip-fill ease-chip-fill">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">eco</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pure Veg</span>
+            </button>
+          </div>
+
+          <!-- Sort Selector -->
+          <div class="flex items-center gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne uppercase">Sort by</span>
+            <select aria-label="Sort results" class="rounded-full bg-deep-plum-elevated text-jasmine-ivory border border-royal-saffron/40 px-4 py-1.5 font-label text-label-md focus:ring-royal-saffron focus:border-royal-saffron">
+              <option>Best AI Match</option>
+              <option>Shortest Wait</option>
+              <option>Nearest First</option>
+              <option>Highest Rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI Understanding Banner + Split Results & Sticky Map -->
+    <section class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- AI Query Breakdown Callout -->
+      <div class="rounded-xl bg-deep-plum text-jasmine-ivory p-5 border border-royal-saffron/40 shadow-warm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex items-start md:items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-deep-plum-elevated border border-royal-saffron/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-royal-saffron text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">psychology</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-jasmine-ivory">Ranked for golden-hour rooftops, quiet ambiance &amp; ₹1,400–₹1,950 for two</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-champagne">Prioritizing 100 Feet Rd &amp; 12th Main venues with confirmed terrace seating and low current wait times.</p>
+          </div>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-royal-saffron uppercase tracking-wider shrink-0 tabular-nums">12 matches found</span>
+      </div>
+
+      <!-- Main Split Layout: Results (Left 7 cols) + Sticky Map (Right 5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Results Feed -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Shimmer Skeleton (hidden unless filter toggled) -->
+          <div id="results-skeleton" class="flex flex-col gap-gutter-lg" hidden>
+            <div class="rounded-xl h-56 skeleton-shimmer border border-royal-saffron/25"></div>
+            <div class="rounded-xl h-56 skeleton-shimmer border border-royal-saffron/25"></div>
+            <div class="rounded-xl h-56 skeleton-shimmer border border-royal-saffron/25"></div>
+          </div>
+
+          <div id="results-list" class="flex flex-col gap-gutter-lg">
+
+            <!-- Result Card 1 (96% Match) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl bg-pure-white text-midnight-espresso shadow-warm shadow-warm-hover border border-royal-saffron/35 overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+              <div class="sm:col-span-5 relative h-56 sm:h-auto overflow-hidden">
+                <img src="images/image_1.png" alt="Olive Terrace Indiranagar rooftop" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+                <span class="absolute top-4 left-4 inline-flex items-center gap-1 rounded-full bg-deep-plum/90 backdrop-blur-md text-royal-saffron px-3 py-1 border border-royal-saffron/40">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">96% match</span>
+                </span>
+                <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save Olive Terrace" class="heart-btn absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white/90 backdrop-blur-md text-midnight-espresso shadow-md hover:scale-110 transition-transform duration-heart-pop ease-heart-pop border border-royal-saffron/30">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Olive Terrace · 12th Main</h2>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">Mediterranean · Wood-fired · ₹1,850 for two</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-royal-saffron-soft px-2.5 py-1 text-midnight-espresso shrink-0">
+                      <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.8</span>
+                    </span>
+                  </div>
+
+                  <!-- AI Reason Pill -->
+                  <div class="rounded-lg bg-champagne/60 px-3 py-2 border border-royal-saffron/25 flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-body-md shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-midnight-espresso">Open-air terracotta terrace with string lights, quiet acoustic vibe, and tables under ₹2,000.</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+                    <span class="inline-flex items-center gap-1 text-curry-leaf">
+                      <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Open now · 10 min wait</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">0.6 km away</span>
+                  </div>
+                </div>
+
+                <footer class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-2.5 px-5 hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Get Directions</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center rounded-full bg-champagne text-midnight-espresso py-2.5 px-4 border border-royal-saffron/30 hover:bg-champagne-soft transition-colors">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Menu</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Result Card 2 (93% Match) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl bg-pure-white text-midnight-espresso shadow-warm shadow-warm-hover border border-royal-saffron/35 overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+              <div class="sm:col-span-5 relative h-56 sm:h-auto overflow-hidden">
+                <img src="images/image_2.png" alt="Toit Brewpub Rooftop Indiranagar" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+                <span class="absolute top-4 left-4 inline-flex items-center gap-1 rounded-full bg-deep-plum/90 backdrop-blur-md text-royal-saffron px-3 py-1 border border-royal-saffron/40">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">93% match</span>
+                </span>
+                <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save Toit Brewpub" class="heart-btn absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white/90 backdrop-blur-md text-midnight-espresso shadow-md hover:scale-110 transition-transform duration-heart-pop ease-heart-pop border border-royal-saffron/30">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Toit Brewpub · 100ft Rd</h2>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">Craft Brewery · Taproom · ₹1,900 for two</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-royal-saffron-soft px-2.5 py-1 text-midnight-espresso shrink-0">
+                      <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.7</span>
+                    </span>
+                  </div>
+
+                  <div class="rounded-lg bg-champagne/60 px-3 py-2 border border-royal-saffron/25 flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-body-md shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-midnight-espresso">Breezy upper-deck veranda with Basmati Blonde pours and wood-fired sourdough pizzas.</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+                    <span class="inline-flex items-center gap-1 text-curry-leaf">
+                      <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Open now · 15 min wait</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">0.9 km away</span>
+                  </div>
+                </div>
+
+                <footer class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-2.5 px-5 hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Get Directions</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center rounded-full bg-champagne text-midnight-espresso py-2.5 px-4 border border-royal-saffron/30 hover:bg-champagne-soft transition-colors">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Menu</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Result Card 3 (90% Match) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl bg-pure-white text-midnight-espresso shadow-warm shadow-warm-hover border border-royal-saffron/35 overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+              <div class="sm:col-span-5 relative h-56 sm:h-auto overflow-hidden">
+                <img src="images/image_3.png" alt="Brik Oven Indiranagar" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+                <span class="absolute top-4 left-4 inline-flex items-center gap-1 rounded-full bg-deep-plum/90 backdrop-blur-md text-royal-saffron px-3 py-1 border border-royal-saffron/40">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">90% match</span>
+                </span>
+                <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save Brik Oven Indiranagar" class="heart-btn absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white/90 backdrop-blur-md text-midnight-espresso shadow-md hover:scale-110 transition-transform duration-heart-pop ease-heart-pop border border-royal-saffron/30">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Brik Oven · 100ft Rd</h2>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">Neapolitan Pizza · Terrace · ₹1,500 for two</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-royal-saffron-soft px-2.5 py-1 text-midnight-espresso shrink-0">
+                      <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.8</span>
+                    </span>
+                  </div>
+
+                  <div class="rounded-lg bg-champagne/60 px-3 py-2 border border-royal-saffron/25 flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-body-md shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-midnight-espresso">Canopy-shaded balcony tables, blistered burrata pies, and zero wait right now.</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+                    <span class="inline-flex items-center gap-1 text-curry-leaf">
+                      <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Open now · No wait</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">1.1 km away</span>
+                  </div>
+                </div>
+
+                <footer class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-2.5 px-5 hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Get Directions</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center rounded-full bg-champagne text-midnight-espresso py-2.5 px-4 border border-royal-saffron/30 hover:bg-champagne-soft transition-colors">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Menu</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Result Card 4 (88% Match) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl bg-pure-white text-midnight-espresso shadow-warm shadow-warm-hover border border-royal-saffron/35 overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+              <div class="sm:col-span-5 relative h-56 sm:h-auto overflow-hidden">
+                <img src="images/image_4.png" alt="Kudla Coastal Rooftop" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-105">
+                <span class="absolute top-4 left-4 inline-flex items-center gap-1 rounded-full bg-deep-plum/90 backdrop-blur-md text-royal-saffron px-3 py-1 border border-royal-saffron/40">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">88% match</span>
+                </span>
+                <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save Kudla Coastal" class="heart-btn absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white/90 backdrop-blur-md text-midnight-espresso shadow-md hover:scale-110 transition-transform duration-heart-pop ease-heart-pop border border-royal-saffron/30">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-espresso">Kudla Coastal · 80ft Rd</h2>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">Mangalorean · Courtyard · ₹1,400 for two</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-royal-saffron-soft px-2.5 py-1 text-midnight-espresso shrink-0">
+                      <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.9</span>
+                    </span>
+                  </div>
+
+                  <div class="rounded-lg bg-champagne/60 px-3 py-2 border border-royal-saffron/25 flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-body-md shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-midnight-espresso">Starlit garden deck serving fiery chicken ghee roast and lacy neer dosa well under budget.</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+                    <span class="inline-flex items-center gap-1 text-curry-leaf">
+                      <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Open now · 5 min wait</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">1.3 km away</span>
+                  </div>
+                </div>
+
+                <footer class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-2.5 px-5 hover:opacity-90 active:scale-95 transition-transform duration-chip-fill">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Get Directions</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center rounded-full bg-champagne text-midnight-espresso py-2.5 px-4 border border-royal-saffron/30 hover:bg-champagne-soft transition-colors">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Menu</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Interactive Indiranagar Map -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="relative rounded-xl bg-champagne border border-royal-saffron/40 shadow-warm overflow-hidden h-[540px] flex flex-col justify-between p-5">
+            <!-- Indiranagar Street Grid SVG -->
+            <svg class="absolute inset-0 w-full h-full opacity-45" viewBox="0 0 400 540" fill="none" aria-hidden="true">
+              <path d="M0 90 H400 M0 190 H400 M0 300 H400 M0 420 H400" stroke="#8A817C" stroke-width="1.2"></path>
+              <path d="M85 0 V540 M200 0 V540 M315 0 V540" stroke="#8A817C" stroke-width="1.2"></path>
+              <path d="M50 480 Q 200 270 355 70" stroke="#D9542B" stroke-width="2.2" stroke-dasharray="6 5"></path>
+              <circle cx="200" cy="250" r="115" stroke="#5E7A4E" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+            </svg>
+
+            <!-- Map Top Controls -->
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-pure-white/95 backdrop-blur-md px-3.5 py-1.5 shadow-sm border border-royal-saffron/30">
+                <span class="material-symbols-outlined text-curry-leaf text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radar</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-espresso">Indiranagar · 100ft Rd</span>
+              </span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-deep-plum/90 backdrop-blur-md px-3 py-1.5 text-royal-saffron border border-royal-saffron/40">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">4 pins shown</span>
+              </span>
+            </div>
+
+            <!-- Interactive Map Pins -->
+            <button type="button" data-pin-name="Olive Terrace · 12th Main" data-pin-meta="96% match · 10 min wait · ₹1,850 for two" style="animation-delay:80ms" class="map-pin pin-drop absolute top-28 left-14 z-10 inline-flex items-center gap-1 rounded-full bg-ember-terracotta text-midnight-espresso px-3 py-1.5 shadow-lg border-2 border-pure-white">
+              <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">96%</span>
+            </button>
+
+            <button type="button" data-pin-name="Toit Brewpub · 100ft Rd" data-pin-meta="93% match · 15 min wait · ₹1,900 for two" style="animation-delay:200ms" class="map-pin pin-drop absolute top-44 right-14 z-10 inline-flex items-center gap-1 rounded-full bg-midnight-espresso text-jasmine-ivory px-3 py-1.5 shadow-lg border border-royal-saffron/60">
+              <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">93%</span>
+            </button>
+
+            <button type="button" data-pin-name="Brik Oven · 100ft Rd" data-pin-meta="90% match · No wait · ₹1,500 for two" style="animation-delay:320ms" class="map-pin pin-drop absolute top-72 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1 rounded-full bg-midnight-espresso text-jasmine-ivory px-3 py-1.5 shadow-lg border border-royal-saffron/60">
+              <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">90%</span>
+            </button>
+
+            <button type="button" data-pin-name="Kudla Coastal · 80ft Rd" data-pin-meta="88% match · 5 min wait · ₹1,400 for two" style="animation-delay:440ms" class="map-pin pin-drop absolute bottom-32 right-20 z-10 inline-flex items-center gap-1 rounded-full bg-midnight-espresso text-jasmine-ivory px-3 py-1.5 shadow-lg border border-royal-saffron/60">
+              <span class="material-symbols-outlined text-royal-saffron text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">88%</span>
+            </button>
+
+            <!-- Floating Selected Venue Card -->
+            <div class="relative z-10 rounded-lg bg-pure-white/95 backdrop-blur-md p-4 border border-royal-saffron/40 shadow-md flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0">
+                <p id="map-card-title" data-design-text-token="title-md" class="font-title text-title-md text-midnight-espresso">Olive Terrace · 12th Main</p>
+                <p id="map-card-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">96% match · 10 min wait · ₹1,850 for two</p>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-md shrink-0 hover:opacity-90">
+                <span data-design-text-token="label-md">Get Directions</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dark Espresso Footer (Exact Shell Parity) -->
+  <footer id="saved" class="bg-midnight-espresso text-jasmine-ivory border-t border-royal-saffron/30">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-section-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-2.5">
+          <svg width="26" height="30" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+            <path d="M17 0C7.611 0 0 7.611 0 17C0 28.5 17 40 17 40C17 40 34 28.5 34 17C34 7.611 26.389 0 17 0Z" fill="#D9542B"></path>
+            <circle cx="17" cy="16.5" r="9.5" fill="#FBF6EE"></circle>
+            <path d="M17 10.5L19.2 16.5L17 22.5L14.8 16.5L17 10.5Z" fill="#E8A33D"></path>
+          </svg>
+          <span class="font-display text-title-lg tracking-widest uppercase">
+            <span class="text-jasmine-ivory">ROV</span><span class="text-ember-terracotta">EAT</span>
+          </span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-champagne">Intelligent restaurant discovery for Bangalore.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#explore" data-design-text-token="label-md" class="font-label text-label-md text-champagne hover:text-royal-saffron">Explore</a>
+        <a href="#neighbourhoods" data-design-text-token="label-md" class="font-label text-label-md text-champagne hover:text-royal-saffron">Neighbourhoods</a>
+        <a href="#smart-picks" data-design-text-token="label-md" class="font-label text-label-md text-champagne hover:text-royal-saffron">Smart Picks</a>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-royal-saffron">Made in Bangalore, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.heart-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var active = btn.getAttribute('data-liked') === 'true';
+          btn.setAttribute('data-liked', active ? 'false' : 'true');
+          btn.classList.remove('heart-pop');
+          void btn.offsetWidth;
+          btn.classList.add('heart-pop');
+          if (icon) {
+            icon.style.fontVariationSettings = active ? "'FILL' 0" : "'FILL' 1";
+            icon.classList.toggle('text-ember-terracotta', !active);
+          }
+        });
+      });
+
+      var skeleton = document.getElementById('results-skeleton');
+      var list = document.getElementById('results-list');
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var active = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', active ? 'false' : 'true');
+          if (active) {
+            chip.classList.remove('bg-light-primary', 'text-light-on-primary');
+            chip.classList.add('bg-deep-plum-elevated/90', 'text-jasmine-ivory');
+          } else {
+            chip.classList.remove('bg-deep-plum-elevated/90', 'text-jasmine-ivory');
+            chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          }
+          if (skeleton && list) {
+            list.hidden = true;
+            skeleton.hidden = false;
+            setTimeout(function () {
+              skeleton.hidden = true;
+              list.hidden = false;
+            }, 320);
+          }
+        });
+      });
+
+      var mapTitle = document.getElementById('map-card-title');
+      var mapMeta = document.getElementById('map-card-meta');
+      document.querySelectorAll('.map-pin').forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          document.querySelectorAll('.map-pin').forEach(function (p) {
+            p.classList.remove('bg-ember-terracotta', 'text-midnight-espresso', 'border-2', 'border-pure-white');
+            p.classList.add('bg-midnight-espresso', 'text-jasmine-ivory', 'border', 'border-royal-saffron/60');
+          });
+          pin.classList.remove('bg-midnight-espresso', 'text-jasmine-ivory', 'border', 'border-royal-saffron/60');
+          pin.classList.add('bg-ember-terracotta', 'text-midnight-espresso', 'border-2', 'border-pure-white');
+          if (mapTitle) mapTitle.textContent = pin.getAttribute('data-pin-name') || '';
+          if (mapMeta) mapMeta.textContent = pin.getAttribute('data-pin-meta') || '';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

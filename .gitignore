@@ -1,0 +1,18 @@
+# Environment and secrets
+.venv/
+.env
+
+# Generated data
+data/*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+
+# Semantic search (Phase 7): generated embeddings and the downloaded model
+data/*.npz
+data/models/
