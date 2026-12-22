@@ -2,7 +2,7 @@
 
 How to deploy ROVEAT (the FastAPI backend and the `web/` front end) to Vercel from the GitHub repo `apurvastack/ROVEAT`.
 
-**Status:** repo changes from section 3, the dataset commit (2.1) and the lazy startup (2.5) are done; all 410 tests pass. Runtime packages measured at 219 MB without bytecode caches (pyarrow 130 MB). Remaining: Vercel project setup (section 4) and the checks (section 5).
+**Status:** repo changes from section 3, the dataset commit (2.1) and the lazy startup (2.5) are done; all 410 tests pass. Runtime packages measured at 219 MB without bytecode caches (pyarrow 130 MB). A Vercel build then failed with `LAMBDA_SIZE_EXCEEDED` (541 MB), so `pyarrow` was replaced with `fastparquet` (step 3 of 2.2): runtime packages are now about 128 MB unpacked, and the API returns identical results. Remaining: Vercel project setup (section 4) and the checks (section 5).
 
 ---
 
@@ -113,7 +113,7 @@ def _service(request: Request) -> RecommendationService:
 `requirements.txt` (what Vercel installs, runtime only):
 ```
 pandas>=2.2
-pyarrow>=15.0          # or fastparquet, see 2.2
+fastparquet>=2024.2    # instead of pyarrow, see 2.2
 numpy
 groq>=0.30
 pydantic>=2.7

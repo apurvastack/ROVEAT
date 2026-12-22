@@ -3,7 +3,9 @@
 
 # Data
 pandas>=2.2
-pyarrow>=15.0
+# fastparquet instead of pyarrow: pyarrow alone is ~185 MB unpacked and pushed the
+# Vercel function towards its 500 MB limit; fastparquet reads the same file for a few MB.
+fastparquet>=2024.2
 numpy
 
 # LLM
