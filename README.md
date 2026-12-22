@@ -4,7 +4,9 @@ Recommends restaurants from the Zomato dataset based on location, budget, cuisin
 
 Design: [architecture.md](architecture.md) · Plan: [implementation-plan.md](implementation-plan.md) · Edge cases: [edge-case.md](edge-case.md)
 
-![The app: preferences on top, ranked restaurants with AI explanations below](docs/screenshot.png)
+![ROVEAT home page: search by mood, neighbourhood and budget, with Smart Picks of the top-rated restaurants](docs/screenshot-home.jpg)
+
+![ROVEAT results: restaurants ranked by the AI for "quiet cafe to work with good coffee" in Indiranagar, each with an explanation](docs/screenshot-results.jpg)
 
 ## How it works
 
